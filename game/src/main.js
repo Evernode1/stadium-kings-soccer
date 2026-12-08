@@ -40,10 +40,18 @@ function handleScreens() {
     announce(muted ? 'Sound muted' : 'Sound on');
   }
   if (match.phase === PHASES.MENU) {
+    // Difficulty: 1 Amateur, 2 Pro, 3 Legend. Time of day: T cycles Day/Dusk/Night.
+    if (input.wasPressed('1')) match.difficulty = 'amateur';
+    if (input.wasPressed('2')) match.difficulty = 'pro';
+    if (input.wasPressed('3')) match.difficulty = 'legend';
+    if (input.wasPressed('t')) {
+      const order = ['day', 'dusk', 'night'];
+      match.timeOfDay = order[(order.indexOf(match.timeOfDay) + 1) % order.length];
+    }
     if (input.wasPressed('enter') || input.clicked) {
       sound.unlock();
       sound.click();
-      startMatch(match, sound);
+      startMatch(match, sound, match.difficulty);
       announce('Kick off! Azure FC versus Crimson Rovers.');
     }
     return;
@@ -52,7 +60,7 @@ function handleScreens() {
     if (input.wasPressed('r') || input.clicked) {
       sound.unlock();
       sound.click();
-      startMatch(match, sound);
+      startMatch(match, sound, match.difficulty);
       announce('Kick off! Azure FC versus Crimson Rovers.');
     }
   }

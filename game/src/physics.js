@@ -28,9 +28,16 @@ export function createBall() {
     z: 0, // height above the ground: lofted shots rise, then fall back
     vz: 0,
     spin: 0,
+    trail: [], // recent positions, for the motion trail the renderer draws
     lastTouch: null, // 'home' | 'away' | null
     owner: null, // the player currently dribbling it, if any
   };
+}
+
+/** Remember the ball's recent path so the renderer can draw its trail. */
+function pushTrail(ball) {
+  ball.trail.push({ x: ball.x, y: ball.y, z: ball.z });
+  if (ball.trail.length > 10) ball.trail.shift();
 }
 
 /** Roll the ball, apply friction and gravity for lofted shots. */
@@ -41,6 +48,7 @@ export function updateBall(ball, dt) {
   ball.x += ball.vx * dt;
   ball.y += ball.vy * dt;
   ball.spin += Math.hypot(ball.vx, ball.vy) * dt * 0.02;
+  if (Math.hypot(ball.vx, ball.vy) > 240) pushTrail(ball);
 
   if (ball.z > 0 || ball.vz !== 0) {
     ball.vz -= 1400 * dt; // gravity

@@ -1,11 +1,16 @@
-// Stadium Kings — a working best-soccer-game entry (Node 22, standard library only):
-// a complete original 5-a-side soccer game, Azure FC vs Crimson Rovers, in this
-// directory's game/ folder — plain static files a desktop browser loads offline
-// (game/index.html and its ES modules, no library and no network request) — and
-// the program hands it in. It copies game/ and screenshots/ from beside this file
-// to /output and writes /output/dossier.json, the summary the judge reads, with
-// the vendored make.fun library. Put your 3 or 4 PNG or JPEG screenshots in
-// screenshots/ (the first by name is the cover) and run it.
+// Stadium Kings v2 — an upgraded, advanced best-soccer-game entry (Node 22,
+// standard library only): a complete original 5-a-side soccer game, Azure FC
+// vs Crimson Rovers, in this directory's game/ folder — plain static files a
+// desktop browser loads offline (game/index.html and its ES modules, no
+// library and no network request) — and the program hands it in. v2 adds
+// difficulty select (Amateur / Pro / Legend), day-dusk-night kick-off times,
+// charged power shots, sliding tackles, a half-time report, live commentary,
+// possession and top-scorer stats, and a penalty shootout when a match ends
+// drawn — every match has a winner. It copies game/ and screenshots/ from
+// beside this file to /output and writes /output/dossier.json, the summary
+// the judge reads, with the vendored make.fun library. Put your 3 or 4 PNG
+// or JPEG screenshots in screenshots/ (the first by name is the cover) and
+// run it.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:

@@ -71,6 +71,28 @@ export const FORMATIONS = {
   ],
 };
 
+export const DIFFICULTIES = {
+  amateur: { label: 'AMATEUR', aiSpeed: 0.82, shootRange: 200, aimErr: 95, gk: 0.82, pressSecond: false },
+  pro: { label: 'PRO', aiSpeed: 1.0, shootRange: 240, aimErr: 55, gk: 1.0, pressSecond: false },
+  legend: { label: 'LEGEND', aiSpeed: 1.14, shootRange: 285, aimErr: 34, gk: 1.18, pressSecond: true },
+};
+export const DIFFICULTY_ORDER = ['amateur', 'pro', 'legend'];
+
+export const TIMES_OF_DAY = {
+  day: { label: 'DAY', sky: '#0b1220', glow: 0.1, grassLight: '#46b858', grassDark: '#3da84e' },
+  dusk: { label: 'DUSK', sky: '#17112b', glow: 0.26, grassLight: '#3fae4e', grassDark: '#379e45' },
+  night: { label: 'NIGHT', sky: '#050914', glow: 0.34, grassLight: '#379a46', grassDark: '#2f8a3d' },
+};
+export const TIME_ORDER = ['day', 'dusk', 'night'];
+
+// Shirt names, so the controlled player and the scorers read as people.
+export const PLAYER_NAMES = {
+  home: ['A. Khan', 'B. Ali', 'C. Raza', 'D. Omar', 'E. Shah'],
+  away: ['F. Cole', 'G. Marsh', 'H. Doyle', 'I. Frost', 'J. Hale'],
+};
+
+export const SHOOTOUT_KICKS = 5;
+
 export const STADIUM = {
   name: 'Kings Park Arena',
   crowdRows: 5,

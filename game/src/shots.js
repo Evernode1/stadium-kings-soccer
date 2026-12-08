@@ -5,7 +5,7 @@
 // taken today is the same one taken tomorrow.
 
 import { FORMATIONS, PITCH } from './config.js';
-import { PHASES, registerGoal, resetKickoff, startMatch } from './match.js';
+import { PHASES, registerGoal, resetKickoff, startMatch, startShootout } from './match.js';
 
 function mulberry32(seed) {
   return function () {
@@ -34,6 +34,7 @@ export function applyShot(match, params, sound) {
     match.phase = PHASES.PLAY;
     match.clock = 41; // 34th in-game minute
     match.score = { home: 1, away: 0 };
+    match.possession = { home: 24, away: 17 };
     match.events = ["12'  Shot saved — Crimson Rovers", "34'  GOAL — Azure FC (1-0)"];
     // A live moment: the blue forward dribbling at the red box, defenders closing.
     const ball = match.ball;
@@ -71,10 +72,27 @@ export function applyShot(match, params, sound) {
     return true;
   }
 
+  if (shot === 'shootout') {
+    startMatch(match, null);
+    match.score = { home: 2, away: 2 };
+    match.clock = 120;
+    startShootout(match, null);
+    match.shootout.home = [true, true, false, true];
+    match.shootout.away = [true, false, true, true];
+    match.shootout.turn = 'home';
+    match.shootout.sub = 'aim';
+    match.shootout.subTime = 0;
+    return true;
+  }
+
   if (shot === 'end') {
     startMatch(match, null);
-    match.score = { home: 2, away: 1 };
+    match.score = { home: 2, away: 2 };
     match.stats = { homeShots: 9, awayShots: 6, homePasses: 41, awayPasses: 33 };
+    match.possession = { home: 68, away: 52 };
+    match.scorerGoals = { 'E. Shah': 2, 'F. Cole': 1, 'J. Hale': 1 };
+    // Won on penalties after a 2-2 draw: the shootout is the story of the night.
+    match.shootout = { home: [true, true, false, true, true], away: [true, false, true, true, false], turn: 'away', sub: 'done', subTime: 0 };
     match.events = [
       "78'  GOAL — Azure FC (2-1)",
       "52'  GOAL — Azure FC (1-1)",
@@ -83,6 +101,7 @@ export function applyShot(match, params, sound) {
     match.clock = 120;
     match.phase = PHASES.FULL_TIME;
     match.phaseTime = 0.5;
+    match.banner = { text: 'FULL TIME', sub: 'AZURE FC WIN ON PENALTIES 4-3!', until: 999 };
     // Players scattered where the final whistle found them.
     match.players.forEach((player, i) => {
       const formation = FORMATIONS[player.team][player.index];
